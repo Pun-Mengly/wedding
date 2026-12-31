@@ -1,77 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="km">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aធៀបអញ្ជើញពិធីមង្គលការ</title>
-<meta name="claude:search" content="An animated wedding invitation in Khmer. Guests open a pair of red and gold doors to see the couple, date countdown, ceremony schedule and venue, with falling petals.">
-<link href="https://fonts.googleapis.com/css2?family=Moul&family=Kantumruy+Pro:wght@300;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>លិខិតអញ្ជើញមង្គលការ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bokor&display=swap" rel="stylesheet">
 <style>
-:root{--silk:#5a0f22;--deep:#3d0816;--gold:#e8bd5c;--pale:#fbe9c3;--lotus:#f0a5b4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
-*{box-sizing:inherit;margin:0}
-body{background:radial-gradient(circle at 50% 0,var(--silk),var(--deep) 70%) var(--deep);color:var(--pale);font:300 1.05rem/2 'Kantumruy Pro','Khmer OS',sans-serif;text-align:center}
-h1,h2,.moul{font-family:Moul,'Khmer OS Muol',serif;font-weight:400;color:var(--gold);line-height:1.9}
-main{max-width:34rem;margin:auto;padding:2rem 1rem 4rem}
-.arch{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:17rem 17rem 8px 8px;padding:5rem 1.2rem 2.5rem}
-h1{font-size:1.5rem}
-.name{font-size:clamp(1.6rem,8vw,2.4rem)}
-.heart{color:var(--lotus);font-size:2rem;display:inline-block;animation:beat 1.6s infinite}
-h2{font-size:1.2rem;margin:3rem 0 1rem}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-.count div{border:1px solid var(--gold);border-radius:3rem 3rem 6px 6px;padding:.8rem 0}
-.count b{display:block;font-size:1.6rem;font-weight:500;color:var(--gold)}
-ul{list-style:none;padding:0;text-align:left}
-li{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px solid #e8bd5c44}
-li b{color:var(--gold);font-weight:500;min-width:6rem}
-.door{position:fixed;top:0;bottom:0;width:50%;z-index:3;background:repeating-linear-gradient(45deg,transparent 0 22px,#e8bd5c22 22px 24px),repeating-linear-gradient(-45deg,transparent 0 22px,#e8bd5c22 22px 24px),var(--silk);border:6px double var(--gold);transition:transform 1.6s cubic-bezier(.7,0,.2,1),visibility 0s 1.6s}
-.l{left:0}.r{right:0}
-#open{position:fixed;z-index:4;top:50%;left:50%;translate:-50% -50%;width:12rem;height:12rem;border-radius:50%;border:4px double var(--deep);background:var(--gold);color:var(--deep);font:1rem/2 Moul,serif;cursor:pointer;animation:glow 2s infinite}
-#open:focus-visible{outline:3px solid #fff}
-.opened .l{transform:translateX(-101%);visibility:hidden}
-.opened .r{transform:translateX(101%);visibility:hidden}
-.opened #open{display:none}
-.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0 80% 0;background:var(--lotus);z-index:2;pointer-events:none;animation:fall linear infinite;opacity:.8}
-@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
-@keyframes beat{50%{transform:scale(1.3)}}
-@keyframes glow{50%{box-shadow:0 0 0 16px #e8bd5c44}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+:root{--gold:#dfc184;--pale:#fff0ce;--ink:#211811}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#59432c,#211811 55%,#100d0a);font-family:"Bokor","Noto Sans Khmer",sans-serif;color:#f9edda;overflow-x:hidden}
+.stage{min-height:100vh;display:grid;place-items:center;padding:30px 14px;position:relative;isolation:isolate}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 45%,#d9b87512,transparent 55%);animation:ambient 6s ease-in-out infinite alternate}
+.particle{position:fixed;top:-20px;width:5px;height:5px;border-radius:50%;background:#f4d99f;box-shadow:0 0 13px 3px #e8c47777;pointer-events:none;z-index:4;animation:fall linear infinite}
+.wrap{width:min(100%,720px);position:relative}
+.envelope-scene{height:290px;display:grid;place-items:center;position:relative;transition:height 1s ease}
+.envelope{width:min(82vw,390px);height:230px;position:relative;filter:drop-shadow(0 22px 30px #0008);cursor:pointer;animation:float 3s ease-in-out infinite}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#b99a62,#e7d3a5 48%,#9b7844);border-radius:8px}
+.env-paper{position:absolute;left:8%;width:84%;height:185px;bottom:16px;background:#fff7e8;color:#3b2c1c;border-radius:4px;display:grid;place-items:center;text-align:center;padding:18px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);z-index:1}
+.env-paper strong{font-size:24px;color:#8a6532;font-weight:600}
+.env-paper span{font-size:13px;margin-top:7px}
+.env-front{position:absolute;inset:0;z-index:3;background:linear-gradient(145deg,#d8bd83,#b18d53);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.env-flap{position:absolute;inset:0 0 auto;height:62%;z-index:4;background:linear-gradient(145deg,#f0dfb6,#b9965c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;filter:drop-shadow(0 3px 2px #74552c55)}
+.seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f9e8bf,#b68e4e);color:#714c22;border:2px solid #f5e4bb;box-shadow:0 2px 12px #51371988;font-size:24px;transition:opacity .3s,transform .5s}
+.open-label{position:absolute;bottom:-36px;left:0;right:0;text-align:center;color:var(--gold);font-size:14px;letter-spacing:.5px;animation:pulse 1.8s infinite}
+.envelope-scene.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope-scene.open .env-paper{transform:translateY(-105px);z-index:2}
+.envelope-scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.envelope-scene.open .envelope{animation:none}
+.envelope-scene.open{height:385px;align-content:end;margin-bottom:22px}
+.envelope-scene.open .open-label{display:none}
+.invite{opacity:0;transform:translateY(35px) scale(.97);pointer-events:none;max-height:0;overflow:hidden;transition:opacity 1s ease,transform 1s ease,max-height 1.3s ease}
+.invite.visible{opacity:1;transform:none;pointer-events:auto;max-height:1500px}
+.card{position:relative;text-align:center;padding:54px clamp(22px,7vw,65px) 42px;background:linear-gradient(145deg,#2b2118,#17120e 70%);border:1px solid #d9b87599;box-shadow:0 30px 90px #0009,inset 0 0 60px #d9b8750a}
+.card:before{content:"";position:absolute;inset:11px;border:1px solid #d9b87555;pointer-events:none}
+.card:after{content:"";position:absolute;inset:17px;border:1px solid #d9b87520;pointer-events:none}
+.corner{position:absolute;width:86px;color:var(--gold);opacity:.8}.tl{top:18px;left:18px}.tr{top:18px;right:18px;transform:scaleX(-1)}.bl{bottom:18px;left:18px;transform:scaleY(-1)}.br{bottom:18px;right:18px;transform:scale(-1)}
+.eyebrow{color:var(--gold);font-size:14px;letter-spacing:2px;margin:0 0 12px}
+h1{font-size:clamp(27px,5vw,40px);font-weight:500;color:var(--pale);margin:0;line-height:1.6}
+.ornament{color:var(--gold);margin:18px auto 22px;letter-spacing:8px}
+.intro,.message{font-size:15px;line-height:2.1;color:#e6d8c2;max-width:530px;margin:0 auto}
+.names{margin:25px 0 15px}.name{font-size:clamp(29px,7vw,50px);line-height:1.55;font-weight:600;color:var(--pale);text-shadow:0 0 24px #d9b87544}.amp{font:italic 27px Georgia,serif;color:var(--gold)}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:27px auto 0;padding:20px 8px;border-top:1px solid #d9b87566;border-bottom:1px solid #d9b87566;max-width:510px}
+.label{font-size:12px;color:var(--gold);margin-bottom:7px}.value{font-size:14px;line-height:1.8;color:#fff2dc}
+.venue{margin-top:22px;font-size:14px;line-height:1.9;color:#dfd0b9}.venue strong{display:block;font-size:18px;font-weight:500;color:var(--pale)}
+.closing{margin:24px auto 0;max-width:530px;font-size:14px;line-height:2;color:var(--pale)}
+.heart{margin:18px auto 0;border:1px solid var(--gold);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;color:var(--gold);animation:heartbeat 1.8s ease-in-out infinite}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{font:inherit;color:var(--pale);background:#d9b87516;border:1px solid #d9b87599;border-radius:28px;padding:10px 18px;cursor:pointer;transition:.25s}
+button:hover{background:#d9b87530;transform:translateY(-2px)}
+.note{font-size:11px;color:#aa967c;margin-top:14px}
+.reveal{opacity:0;transform:translateY(22px)}
+.visible .reveal{animation:rise .9s ease forwards}
+.visible .r1{animation-delay:.15s}.visible .r2{animation-delay:.4s}.visible .r3{animation-delay:.65s}.visible .r4{animation-delay:.9s}.visible .r5{animation-delay:1.15s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes ambient{to{opacity:.4;transform:scale(1.1)}}
+@keyframes fall{to{transform:translate3d(45px,110vh,0) rotate(300deg);opacity:0}}
+@keyframes heartbeat{50%{transform:scale(1.12)}}
+@media(max-width:540px){.details{grid-template-columns:1fr;gap:13px}.detail+.detail{border-top:1px solid #d9b87525;padding-top:12px}.card{padding-top:48px;padding-bottom:38px}.corner{width:58px}.envelope-scene{height:265px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body{background:#211811}.envelope-scene,.actions,.note{display:none!important}.invite{opacity:1!important;max-height:none!important;transform:none!important}.card{box-shadow:none}}
 </style>
 </head>
 <body>
-<div class="door l"></div><div class="door r"></div>
-<button id="open">ចុចទីនេះ<br>ដើម្បីបើកធៀប</button>
-<main>
-<section class="arch">
-<h1>សិរីមង្គល<br>អាពាហ៍ពិពាហ៍</h1>
-<p>យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ<br>ឯកឧត្តម លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា<br>អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ក្នុងពិធីមង្គលការរបស់</p>
-<p class="moul name" id="groom"></p><span class="heart">♥</span><p class="moul name" id="bride"></p>
-<p id="date"></p>
-</section>
-<h2>រាប់ថយក្រោយដល់ថ្ងៃមង្គល</h2>
-<div class="count"><div><b id="d"></b>ថ្ងៃ</div><div><b id="h"></b>ម៉ោង</div><div><b id="m"></b>នាទី</div><div><b id="s"></b>វិនាទី</div></div>
-<h2>កម្មវិធីមង្គលការ</h2>
-<ul>
-<li><b>០៧:០០ ព្រឹក</b>ពិធីហែជំនូន</li>
-<li><b>០៨:០០ ព្រឹក</b>ពិធីកាត់សក់បង្កក់សិរី</li>
-<li><b>១០:០០ ព្រឹក</b>ពិធីសំពះផ្ទឹម បង្វិលពពិល និងចងដៃ</li>
-<li><b>០៥:០០ ល្ងាច</b>ពិធីជប់លៀងអាហារ</li>
-</ul>
-<h2>ទីតាំងប្រារព្ធពិធី</h2>
-<p id="place"></p>
-<h2>សូមអរគុណ</h2>
-<p>វត្តមានដ៏ខ្ពង់ខ្ពស់របស់លោកអ្នក គឺជាកិត្តិយស និងជាសិរីមង្គលដល់គ្រួសារយើងខ្ញុំ។</p>
+<div class="ambient"></div>
+<main class="stage">
+<div class="wrap">
+  <section class="envelope-scene" id="envelopeScene" aria-label="សំបុត្រអញ្ជើញ">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="ចុចដើម្បីបើកសំបុត្រ">
+      <div class="env-back"></div>
+      <div class="env-paper"><div><strong>សូមគោរពអញ្ជើញ</strong><br><span>ពិធីមង្គលការរបស់យើងខ្ញុំ</span></div></div>
+      <div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
+    </div>
+    <div class="open-label">ចុចលើសំបុត្រ ដើម្បីបើកការអញ្ជើញ ✨</div>
+  </section>
+
+  <section class="invite" id="invite">
+    <article class="card">
+      <svg class="corner tl" viewBox="0 0 100 100" fill="none"><path d="M5 95C5 45 45 5 95 5M5 68C5 34 34 5 68 5M5 42C5 22 22 5 42 5" stroke="currentColor"/><path d="M15 85Q52 72 70 25Q79 63 15 85Z" stroke="currentColor" fill="#d9b87518"/></svg>
+      <svg class="corner tr" viewBox="0 0 100 100" fill="none"><path d="M5 95C5 45 45 5 95 5M5 68C5 34 34 5 68 5M5 42C5 22 22 5 42 5" stroke="currentColor"/><path d="M15 85Q52 72 70 25Q79 63 15 85Z" stroke="currentColor" fill="#d9b87518"/></svg>
+      <svg class="corner bl" viewBox="0 0 100 100" fill="none"><path d="M5 95C5 45 45 5 95 5M5 68C5 34 34 5 68 5M5 42C5 22 22 5 42 5" stroke="currentColor"/><path d="M15 85Q52 72 70 25Q79 63 15 85Z" stroke="currentColor" fill="#d9b87518"/></svg>
+      <svg class="corner br" viewBox="0 0 100 100" fill="none"><path d="M5 95C5 45 45 5 95 5M5 68C5 34 34 5 68 5M5 42C5 22 22 5 42 5" stroke="currentColor"/><path d="M15 85Q52 72 70 25Q79 63 15 85Z" stroke="currentColor" fill="#d9b87518"/></svg>
+      <p class="eyebrow reveal r1">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
+      <div class="ornament reveal r1">✧ ❦ ✧</div>
+      <h1 class="reveal r2">លិខិតអញ្ជើញ</h1>
+      <p class="intro reveal r2">យើងខ្ញុំមានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ សូមគោរពអញ្ជើញ</p>
+      <div class="names reveal r3">
+        <div class="name">[ឈ្មោះកូនកំលោះ]</div><div class="amp">&amp;</div><div class="name">[ឈ្មោះកូនក្រមុំ]</div>
+      </div>
+      <p class="message reveal r3">សូមអញ្ជើញលោកអ្នក និងក្រុមគ្រួសារ ចូលរួមជាអធិបតីក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ ដើម្បីចែករំលែកនូវសេចក្តីស្រឡាញ់ សុភមង្គល និងអនុស្សាវរីយ៍ដ៏មានអត្ថន័យ។</p>
+      <div class="details reveal r4">
+        <div class="detail"><div class="label">ថ្ងៃសុភមង្គល</div><div class="value">[ថ្ងៃ] [ខែ] [ឆ្នាំ]</div></div>
+        <div class="detail"><div class="label">វេលា</div><div class="value">[ម៉ោងចាប់ផ្តើម]</div></div>
+        <div class="detail"><div class="label">ថ្ងៃតាមប្រតិទិន</div><div class="value">[ថ្ងៃខែចន្ទគតិ]</div></div>
+      </div>
+      <div class="venue reveal r4">ទីតាំងប្រារព្ធពិធី<strong>[ឈ្មោះទីតាំង / ភោជនីយដ្ឋាន]</strong>[អាសយដ្ឋាន]</div>
+      <p class="closing reveal r5">វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយស និងជាកាដូដ៏មានតម្លៃបំផុតសម្រាប់យើងខ្ញុំ។<br>សូមអរគុណដោយក្តីគោរព និងស្រឡាញ់!</p>
+      <div class="heart reveal r5">♥</div>
+      <p class="note">សូមកែសម្រួលព័ត៌មានក្នុង [ ] ឱ្យត្រូវនឹងពិធីមង្គលការ។</p>
+    </article>
+  </section>
+</div>
 </main>
 <script>
-// កែព័ត៌មាននៅទីនេះ / Edit your details here
-const info={groom:"សុខ វិបុល",bride:"ចាន់ ស្រីនាង",date:"ថ្ងៃអាទិត្យ ទី១៤ ខែកុម្ភៈ ឆ្នាំ២០២៧",when:"2027-02-14T07:00:00+07:00",place:"គេហដ្ឋានខាងស្រី រាជធានីភ្នំពេញ"};
-const $=i=>document.getElementById(i);
-["groom","bride","date","place"].forEach(k=>$(k).textContent=info[k]);
-const km=n=>String(n).padStart(2,"0").replace(/\d/g,c=>"០១២៣៤៥៦៧៨៩"[c]);
-function tick(){let t=Math.max(0,(new Date(info.when)-Date.now())/1000|0);
-$("d").textContent=km(t/86400|0);$("h").textContent=km(t/3600%24|0);$("m").textContent=km(t/60%60|0);$("s").textContent=km(t%60)}
-tick();setInterval(tick,1000);
-$("open").onclick=()=>{document.body.classList.add("opened");
-for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.style.left=Math.random()*100+"%";p.style.animationDuration=6+Math.random()*7+"s";p.style.animationDelay=Math.random()*6+"s";if(i%3==0)p.style.background="var(--gold)";document.body.append(p)}};
+const scene=document.getElementById('envelopeScene');
+const envelope=document.getElementById('envelope');
+const invite=document.getElementById('invite');
+function openInvite(){
+  if(scene.classList.contains('open')) return;
+  scene.classList.add('open');
+  setTimeout(()=>invite.classList.add('visible'),650);
+}
+envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+for(let i=0;i<30;i++){
+  const p=document.createElement('i');p.className='particle';
+  p.style.left=(Math.random()*100)+'vw';
+  p.style.animationDuration=(8+Math.random()*13)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  p.style.opacity=(.25+Math.random()*.65);
+  p.style.width=p.style.height=(2+Math.random()*4)+'px';
+  document.body.appendChild(p);
+}
 </script>
 </body>
 </html>
